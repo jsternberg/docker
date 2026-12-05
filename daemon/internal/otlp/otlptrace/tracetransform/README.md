@@ -1,0 +1,1 @@
+This package is a copy of the internal package at [go.opentelemetry.io/exporters/otlp/otlptrace/internal/tracetransform](https://github.com/open-telemetry/opentelemetry-go/tree/main/exporters/otlp/otlptrace/internal/tracetransform) from `v1.48.0`.

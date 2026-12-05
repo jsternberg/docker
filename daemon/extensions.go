@@ -135,10 +135,11 @@ func defaultExtensionDir() (string, error) {
 // through service.v0 on the API socket.
 // In-process services are registered on gs; out-of-process services are proxied.
 // Service-name collisions fail startup.
-func (daemon *Daemon) ExposeExtensionServices(gs *grpc.Server) (*grpcproxy.Proxy, error) {
+func (daemon *Daemon) ExposeExtensionServices(ctx context.Context, gs *grpc.Server) (*grpcproxy.Proxy, error) {
 	if daemon.extensionHost == nil {
 		return nil, nil
 	}
+
 	reserved := make(map[string]struct{})
 	for name := range gs.GetServiceInfo() {
 		reserved[name] = struct{}{}
@@ -162,6 +163,12 @@ func (daemon *Daemon) ExposeExtensionServices(gs *grpc.Server) (*grpcproxy.Proxy
 		gs.RegisterService(svc.Desc, svc.Impl)
 	}
 
+	// Expose otel collector service.
+	log.G(ctx).Info("exposing tracer forwarder")
+	daemon.exposeTracerForwarder(ctx, gs)
+	log.G(ctx).Info("exposing metrics forwarder")
+	daemon.exposeMetricsForwarder(ctx, gs)
+
 	var backends []grpcproxy.Backend
 	for ext, names := range daemon.extensionHost.PublishedServicesForPoint(servicegrpcv0.Point.ID()) {
 		if conn, ok := daemon.extensionHost.Conn(ext); ok {
@@ -182,5 +189,6 @@ func (daemon *Daemon) ExposeExtensionServices(gs *grpc.Server) (*grpcproxy.Proxy
 type offeredServices []servicegrpcv0.Service
 
 func (s *offeredServices) RegisterService(desc *grpc.ServiceDesc, impl any) {
+	log.G(context.TODO()).Infof("offered service %s", desc.ServiceName)
 	*s = append(*s, servicegrpcv0.Service{Name: desc.ServiceName, Desc: desc, Impl: impl})
 }

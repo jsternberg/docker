@@ -1077,7 +1077,7 @@ github.com/mitchellh/copystructure
 # github.com/mitchellh/reflectwalk v1.0.2
 ## explicit
 github.com/mitchellh/reflectwalk
-# github.com/moby/buildkit v0.35.1
+# github.com/moby/buildkit v0.35.1 => github.com/jsternberg/buildkit v0.12.1-0.20261204202138-dc60c8af5242
 ## explicit; go 1.26.8
 github.com/moby/buildkit/api/services/control
 github.com/moby/buildkit/api/types
@@ -1091,6 +1091,7 @@ github.com/moby/buildkit/cache/remotecache/inline
 github.com/moby/buildkit/cache/remotecache/local
 github.com/moby/buildkit/cache/remotecache/registry
 github.com/moby/buildkit/cache/remotecache/signing
+github.com/moby/buildkit/cache/remotecache/signing/config
 github.com/moby/buildkit/cache/remotecache/v1
 github.com/moby/buildkit/cache/remotecache/v1/types
 github.com/moby/buildkit/cache/util
@@ -1355,6 +1356,8 @@ github.com/moby/moby/extpoints/daemonconfig/v0
 github.com/moby/moby/extpoints/daemonconfig/v0/protogen
 github.com/moby/moby/extpoints/jobs/api/v0
 github.com/moby/moby/extpoints/jobs/api/v0/protogen
+github.com/moby/moby/extpoints/otel/collector/metrics/v0
+github.com/moby/moby/extpoints/otel/collector/trace/v0
 github.com/moby/moby/extpoints/servicegrpc/v0
 github.com/moby/moby/extpoints/servicenamegenerator/v0
 github.com/moby/moby/extpoints/servicenamegenerator/v0/protogen
@@ -2328,3 +2331,4 @@ tags.cncf.io/container-device-interface/specs-go
 # github.com/moby/moby/api => ./api
 # github.com/moby/moby/client => ./client
 # github.com/moby/moby/extpoints => ./extpoints
+# github.com/moby/buildkit => github.com/jsternberg/buildkit v0.12.1-0.20261204202138-dc60c8af5242

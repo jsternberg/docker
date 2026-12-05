@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 
+	"github.com/containerd/log"
 	"github.com/distribution/reference"
 	"github.com/moby/moby/api/types/build"
 	"github.com/moby/moby/api/types/events"
@@ -44,8 +45,16 @@ func NewBackend(components ImageComponent, builder Builder, buildkit *buildkit.B
 
 // RegisterGRPC registers buildkit controller to the grpc server.
 func (b *Backend) RegisterGRPC(s *grpc.Server) {
+	log.G(context.TODO()).Info("service info before buildkit registration")
+	for k := range s.GetServiceInfo() {
+		log.G(context.TODO()).Infof("service=%s", k)
+	}
 	if b.buildkit != nil {
 		b.buildkit.RegisterGRPC(s)
+	}
+	log.G(context.TODO()).Info("service info after buildkit registration")
+	for k := range s.GetServiceInfo() {
+		log.G(context.TODO()).Infof("service=%s", k)
 	}
 }
 

@@ -126,6 +126,8 @@ require (
 	tags.cncf.io/container-device-interface v1.1.2
 )
 
+require go.opentelemetry.io/proto/otlp v1.11.1
+
 require (
 	cloud.google.com/go v0.123.0 // indirect
 	cloud.google.com/go/auth v0.24.1 // indirect
@@ -290,7 +292,6 @@ require (
 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
 	go.opentelemetry.io/otel/sdk/log v1.47.0 // indirect
 	go.opentelemetry.io/otel/sdk/metric v1.47.0 // indirect
-	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.28.0 // indirect
 	go.yaml.in/yaml/v2 v2.4.5 // indirect
@@ -316,3 +317,5 @@ replace github.com/moby/moby/api => ./api
 replace github.com/moby/moby/client => ./client
 
 replace github.com/moby/moby/extpoints => ./extpoints
+
+replace github.com/moby/buildkit => github.com/jsternberg/buildkit v0.12.1-0.20261204202138-dc60c8af5242
