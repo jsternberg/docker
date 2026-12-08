@@ -237,12 +237,12 @@ func newSnapshotterController(ctx context.Context, rt http.RoundTripper, opt Opt
 			"local":    localremotecache.ResolveCacheExporterFunc(opt.SessionManager),
 			"registry": registryremotecache.ResolveCacheExporterFunc(opt.SessionManager, opt.RegistryHosts),
 		},
-		Entitlements:   getEntitlements(opt.BuilderConfig),
-		HistoryDB:      historyDB,
-		HistoryConfig:  historyConf,
-		LeaseManager:   wo.LeaseManager,
-		ContentStore:   wo.ContentStore,
-		TraceCollector: getTraceExporter(ctx),
+		Entitlements:  getEntitlements(opt.BuilderConfig),
+		HistoryDB:     historyDB,
+		HistoryConfig: historyConf,
+		LeaseManager:  wo.LeaseManager,
+		ContentStore:  wo.ContentStore,
+		// TraceCollector: getTraceExporter(ctx),
 		GarbageCollect: w.GarbageCollect,
 	})
 }
@@ -519,12 +519,12 @@ func newGraphDriverController(ctx context.Context, rt http.RoundTripper, opt Opt
 		ResolveCacheExporterFuncs: map[string]remotecache.ResolveCacheExporterFunc{
 			"inline": inlineremotecache.ResolveCacheExporterFunc(),
 		},
-		Entitlements:   getEntitlements(opt.BuilderConfig),
-		LeaseManager:   lm,
-		ContentStore:   store,
-		HistoryDB:      historyDB,
-		HistoryConfig:  historyConf,
-		TraceCollector: getTraceExporter(ctx),
+		Entitlements:  getEntitlements(opt.BuilderConfig),
+		LeaseManager:  lm,
+		ContentStore:  store,
+		HistoryDB:     historyDB,
+		HistoryConfig: historyConf,
+		// TraceCollector: getTraceExporter(ctx),
 		GarbageCollect: w.GarbageCollect,
 	})
 }

@@ -12,6 +12,7 @@ import (
 	daemonevents "github.com/moby/moby/v2/daemon/events"
 	buildkit "github.com/moby/moby/v2/daemon/internal/builder-next"
 	"github.com/moby/moby/v2/daemon/internal/image"
+	otlpbackend "github.com/moby/moby/v2/daemon/internal/otlp/backend"
 	"github.com/moby/moby/v2/daemon/internal/stringid"
 	"github.com/moby/moby/v2/daemon/server/buildbackend"
 	"github.com/pkg/errors"
@@ -35,11 +36,17 @@ type Backend struct {
 	imageComponent ImageComponent
 	buildkit       *buildkit.Builder
 	eventsService  *daemonevents.Events
+	otlp           *otlpbackend.Backend
 }
 
 // NewBackend creates a new build backend from components
 func NewBackend(components ImageComponent, builder Builder, buildkit *buildkit.Builder, es *daemonevents.Events) (*Backend, error) {
-	return &Backend{imageComponent: components, builder: builder, buildkit: buildkit, eventsService: es}, nil
+	return &Backend{
+		imageComponent: components,
+		builder:        builder,
+		buildkit:       buildkit,
+		eventsService:  es,
+	}, nil
 }
 
 // RegisterGRPC registers buildkit controller to the grpc server.

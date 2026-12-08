@@ -131,14 +131,19 @@ func defaultExtensionDir() (string, error) {
 	return filepath.Join(libexecDir, "docker", "moby-extensions"), nil
 }
 
+func (daemon *Daemon) ExtensionHost() *host.Host {
+	return daemon.extensionHost
+}
+
 // ExposeExtensionServices publishes service.grpc services and points offered
 // through service.v0 on the API socket.
 // In-process services are registered on gs; out-of-process services are proxied.
 // Service-name collisions fail startup.
-func (daemon *Daemon) ExposeExtensionServices(gs *grpc.Server) (*grpcproxy.Proxy, error) {
+func (daemon *Daemon) ExposeExtensionServices(ctx context.Context, gs *grpc.Server) (*grpcproxy.Proxy, error) {
 	if daemon.extensionHost == nil {
 		return nil, nil
 	}
+
 	reserved := make(map[string]struct{})
 	for name := range gs.GetServiceInfo() {
 		reserved[name] = struct{}{}
